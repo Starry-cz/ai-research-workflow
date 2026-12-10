@@ -42,6 +42,11 @@ ALLOWED_RESEARCH_ROLES = {
     "version-history",
 }
 CURATED_GITHUB_RESOURCE_IDS = {
+    "makemore",
+    "micrograd",
+    "python-data-science-handbook",
+    "scientific-visualization-book",
+    "fastbook",
     "annotated-deep-learning-paper-implementations",
     "ars",
     "autoresearchclaw",
@@ -458,7 +463,7 @@ def validate_tools_catalog() -> tuple[int, set[str]]:
     missing_catalog_urls = [
         entry["url"]
         for entry in entries
-        if entry["id"] in CURATED_GITHUB_RESOURCE_IDS and entry["url"] not in catalog_text
+        if f"]({entry['url']})" not in catalog_text
     ]
     if missing_catalog_urls:
         raise ValidationError(f"GitHub 资源目录缺少 tools.yml 条目：{missing_catalog_urls}")

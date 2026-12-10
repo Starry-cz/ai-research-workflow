@@ -16,6 +16,34 @@ tools:
     primary_language: [zh, en]
     entry_requirement: 阅读中文说明可直接了解方法；实际调用需安装受支持的 AI 编程客户端并配置对应模型访问，部分导出功能另需本地工具。
 
+  - id: ducktor
+    name: Ducktor
+    name_zh: 科研决策与复盘
+    stage: [研究设计, 实验复盘]
+    level: [L0, L1, L2]
+    type: github-plugin
+    url: https://github.com/HKUSTDial/Ducktor
+    summary: 项目内以 Markdown 保存科研原则与决策归属。
+    recommended_output: 一条包含研究者初始判断、AI 建议和证据出处的复盘记录。
+    caveat: 按所用客户端核对上游支持方式和项目文件范围。
+    primary_language: [zh]
+    entry_requirement: 可在线阅读经验卡。使用插件前按官方安装文档核对客户端与运行环境。
+    verified_on: "2026-12-10"
+
+  - id: deepseek-ducktor
+    name: DeepSeek-Ducktor
+    name_zh: DeepSeek Harness 科研导师插件
+    stage: [研究设计, 实验复盘]
+    level: [L0, L1, L2]
+    type: github-plugin
+    url: https://github.com/HKUSTDial/DeepSeek-Ducktor
+    summary: 在 DeepSeek Harness 中提供 Ducktor 技能和经验卡。
+    recommended_output: 从一张经验卡追到原始来源，再给自己的实验补一条适用条件。
+    caveat: 适配 DeepSeek Harness，宿主版本以项目 engines.dsh 声明为准。
+    primary_language: [zh]
+    entry_requirement: 阅读资料无需启动宿主。使用插件页签需要兼容版本的 DeepSeek Harness。
+    verified_on: "2026-12-10"
+
   - id: supervisor-skills
     name: Supervisor-Skills
     name_zh: AI 科研副导师
@@ -778,3 +806,73 @@ tools:
     summary: 归档研究软件、数据和其他成果，并可与 GitHub release 集成生成可引用记录和 DOI。
     recommended_output: 形成冻结 release、核验后的元数据、版本 DOI、许可证与引用说明。
     caveat: 上传前必须确认公开权限、第三方材料、许可证和个人信息；归档后的正式记录不适合用覆盖方式修正历史。
+
+  - id: makemore
+    name: makemore
+    name_zh: 字符语言模型入门
+    stage: [基线与复现]
+    level: [L1, L2]
+    type: github-resource
+    url: https://github.com/karpathy/makemore
+    summary: 从字符计数建立 bigram，再读同一预测任务的其他实现。
+    recommended_output: 把一行计数转成下一字符的条件概率，手算一个留出样本的损失。
+    caveat: 完整模型的训练时间与计数示例不同。
+    primary_language: [en]
+    entry_requirement: 英文 README；计数练习可用纸笔，运行上游训练脚本需要 Python 与 PyTorch。
+    verified_on: "2026-12-10"
+
+  - id: micrograd
+    name: micrograd
+    name_zh: 标量自动微分
+    stage: [公式与实现]
+    level: [L1, L2]
+    type: github-resource
+    url: https://github.com/karpathy/micrograd
+    summary: 沿标量计算图检查每个运算的局部梯度。
+    recommended_output: 在 README 示例中改一个输入，先手算再与 backward 的结果比对。
+    caveat: 标量算例只覆盖对应运算，张量形状和广播另行检查。
+    primary_language: [en]
+    entry_requirement: 英文示例；需要基础 Python 与导数知识，可在 CPU 做标量练习。
+    verified_on: "2026-12-10"
+
+  - id: python-data-science-handbook
+    name: Python Data Science Handbook
+    name_zh: Python 数据科学手册
+    stage: [数据检查]
+    level: [L0, L1]
+    type: github-resource
+    url: https://github.com/jakevdp/PythonDataScienceHandbook
+    summary: 按 NumPy、pandas、可视化和机器学习主题阅读可执行 Notebook。
+    recommended_output: 选一个表格操作，在自己的小表上核对行数、缺失值和统计单位。
+    caveat: 复用 Notebook 时核对教材版本与本地依赖。
+    primary_language: [en]
+    entry_requirement: 英文书稿可在线阅读，运行对应 Notebook 需要 Python 与章节使用的库。
+    verified_on: "2026-12-10"
+
+  - id: scientific-visualization-book
+    name: Scientific Visualization
+    name_zh: 科研图表与 Matplotlib
+    stage: [分析与写作]
+    level: [L1, L2, L3]
+    type: github-resource
+    url: https://github.com/rougier/scientific-visualization-book
+    summary: 结合图例与绘图代码学习刻度、布局与视觉编码。
+    recommended_output: 从自己的结果文件重画一张图，标出单位、样本数与误差线含义。
+    caveat: 图的视觉样式无法决定采用哪种统计量。
+    primary_language: [en]
+    entry_requirement: 英文图册可在线阅读，复跑示例需要 Python、Matplotlib 和对应素材。
+    verified_on: "2026-12-10"
+
+  - id: fastbook
+    name: fastbook
+    name_zh: 实践型深度学习教材
+    stage: [模型学习]
+    level: [L1, L2]
+    type: github-resource
+    url: https://github.com/fastai/fastbook
+    summary: 用 Notebook 将数据、学习器、预测与错误分析串起来。
+    recommended_output: 选一个分类例子，手工核对两个误判样本和标签。
+    caveat: 训练成本因章节、数据与模型而异。
+    primary_language: [en]
+    entry_requirement: 英文 Notebook 可在线阅读，运行示例需相应版本的 fastai 和数据。
+    verified_on: "2026-12-10"

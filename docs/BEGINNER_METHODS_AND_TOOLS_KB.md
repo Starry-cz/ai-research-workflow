@@ -1,6 +1,6 @@
 # 零基础 AI 科研方法与工具知识库
 
-这不是新的必修书单，而是按当前问题查询的决策入口。方法负责说明怎样做，工具只在能降低当前成本时启用；所有项目名称、功能和外部条件均以 `2026-08-12` 核验时的官方页面为依据。
+这不是新的必修书单，而是按当前问题查询的决策入口。方法负责说明怎样做，工具只在能降低当前成本时启用；原有条目的核对日期为 2026-08-12，新增练习单独注明资料核对日期。
 
 机器可读条目保存在 [`knowledge-base.json`](../knowledge-base.json)，终端查询脚本为 [`query_knowledge_base.py`](../scripts/query_knowledge_base.py)。例如：
 
@@ -17,6 +17,43 @@ python scripts/query_knowledge_base.py --activation 专项研究
 | **立即** | 当前动作本身就需要，且能在一次练习中留下可验证产物。 |
 | **规模增长后** | 手工方式已经出现重复、混乱或交接成本，再引入追踪、版本或归档系统。 |
 | **专项研究** | 只有明确开展 LLM、Agent 或 RAG 评测时启用，不进入通用零基础前置。 |
+
+## 用一次独立作答检查自己学会了什么
+
+下面三项练习按当前卡点任选一项，可用纸笔完成。资料入口核对日期为 2026-12-10。
+
+### `mentor-decision-replay` · 把 AI 建议变成自己的决定
+
+**练习题**　要预测下一位新用户的行为，同一个人的五次访问应该分到同一侧，还是随机分到训练和测试两侧？先写下你的选择和理由，再让 AI 提一个可能改变答案的问题。
+
+**核对**　查看数据里的用户标识，统计划分两侧共有多少用户。若目标是评估新用户，交集应为空。把原判断、AI 建议、最终由谁决定以及划分脚本或统计结果记在同一条实验记录里。[scikit-learn MOOC](https://github.com/INRIA/scikit-learn-mooc)
+
+**换题**　明天合上记录，考虑“预测老用户下一次访问”。解释此时为什么要检查时间顺序，并给出一个训练阶段看见未来信息的反例。能够独立解释后再给上一条记录补一行答案。
+
+| 使用场景 | 可借鉴的功能 |
+| --- | --- |
+| 构思阶段需要质询 | 读 idea 评估手册，选一条质疑回到论文或数据核对。[Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) |
+| 多次讨论后记不清谁做了决定 | Ducktor 用项目内的 `.duck/notebook.md` 保存原则，用 `.duck/decisions.md` 记录决策归属。手工练习只需在现有实验记录加一段。[Ducktor](https://github.com/HKUSTDial/Ducktor) |
+| 已在用 DeepSeek Harness | DeepSeek-Ducktor 在该宿主中提供命令和经验卡页签，安装前按上游说明核对宿主版本。[DeepSeek-Ducktor](https://github.com/HKUSTDial/DeepSeek-Ducktor) |
+
+### `paper-figure-recall` · 合上论文，讲清一张图
+
+从读书会挑一篇与你的任务有关的论文。读图后合上原文，写下横轴、纵轴、比较对象和结论。然后标出图号与实验设置，圈出自己漏写的限定条件。例如两条曲线在相同训练步数下分数不同，若单步耗时未知，“更省时间”仍需计时数据。换一幅图重做，把第一次漏掉的条件作为自查题。[Papers We Love](https://github.com/papers-we-love/papers-we-love) · [Learning Research](https://github.com/pengsida/learning_research)
+
+### `gradient-by-hand` · 一个不用 GPU 的反向传播练习
+
+设损失为 `L(w) = (2w − 3)²`。在 `w = 1` 先预测梯度符号及一步梯度下降会往哪个方向走。展开或用链式法则得到 `4(2w − 3)`，此处为 −4。用普通计算器取 `h = 0.001`，计算 `[L(w+h) − L(w−h)] / (2h)`。换成 `w = 2`，先预测，再核对。想看代码时只读标量反向传播部分。[micrograd](https://github.com/karpathy/micrograd) · [南瓜书](https://github.com/datawhalechina/pumpkin-book) · [动手学深度学习](https://github.com/d2l-ai/d2l-zh)
+
+### 遇到其他卡点时，从一份资料开始
+
+| 当前卡点 | 先完成的动作 |
+| --- | --- |
+| 找不到输入文件 | 用终端定位当前目录和文件，写出从项目根目录出发的相对路径。Unix shell 练习适合 Bash 环境。[Software Carpentry Shell](https://github.com/swcarpentry/shell-novice) |
+| 同一脚本昨天还能跑 | 在练习仓库中读一次 diff，指出哪一行改变了输入，记下两个提交号。[Software Carpentry Git](https://github.com/swcarpentry/git-novice) |
+| 第一次做分类 | 选一节分类练习，用一句话解释标签含义，记录最常见类别作为基线的得分。[ML for Beginners](https://github.com/microsoft/ML-For-Beginners) |
+| 看懂公式却找不到实现 | 选一个算子，给出输入、输出形状及对应代码行。[Annotated Implementations](https://github.com/labmlai/annotated_deep_learning_paper_implementations) · [PyTorch Tutorials](https://github.com/pytorch/tutorials) |
+| 改了参数却解释不了差异 | 为下一次试验写下唯一改动、预计变化的指标和足以推翻预测的观察。[Tuning Playbook](https://github.com/google-research/tuning_playbook) |
+| 同伴无法复核结果 | 请同伴从项目说明中找出数据版本、运行命令和结果位置，记下第一个找不到的环节。[The Turing Way](https://github.com/the-turing-way/the-turing-way) |
 
 ## 立即可用
 

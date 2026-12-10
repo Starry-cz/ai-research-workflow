@@ -2,7 +2,27 @@
 
 这份目录用于扩展学习，不是必须全部完成的书单。先从根目录 README 的 L0–L3 入口判断当前阶段，每次只选择一个主资源，并留下可运行作业、阅读卡、复现记录或实验报告。
 
-Star、Fork 和榜单位置会变化，只能表示社区可见度，不能证明内容正确、适合当前任务或仍被维护。本目录不按 Star 排名。每项先给出“进入成本”，帮助你在点开前判断主要语言、最低前置、账号或算力要求；费用、服务条款和依赖仍会变化，使用当天必须回到项目 README 与官方页面复核。
+Star、Fork 和榜单位置会变化，只能表示社区可见度，不能证明内容正确、适合当前任务或仍被维护。本目录不按 Star 排名。精选项目给出“进入成本”，帮助你在点开前判断主要语言、最低前置、账号或算力要求；费用、服务条款和依赖仍会变化，使用当天必须回到项目 README 与官方页面复核。
+
+## 从任务找到第一份资料
+
+| 我现在要做什么 | 先打开哪里 |
+| --- | --- |
+| 第一次运行代码 | 打开[仓库演练](../examples/first-workflow-drill/README.md)。遇到环境、Git 或 Python 问题时查[工具基础](#l0l1工具与计算机基础)。 |
+| 学会一个能解释的模型 | 从[学习资源](#l0l2机器学习与深度学习)选经典机器学习或深度学习，再用[代码示例](#按代码示例练习)核对一个预测。 |
+| 选题并读第一篇论文 | 到[论文入口](#选题检索与会议)找候选，再到[阅读指南](#l1l3论文阅读与科研能力)选方法。留下题目、原文版本和一个仍待解释的结果。 |
+| 复现或改进已有结果 | 从[复现与实验工程](#l2l3复现实验与研究工程)查训练、评测或调参。保存命令、配置、比较对象和失败记录。 |
+| 准备组会、投稿或交接 | 用[结果审计卡](../templates/15-result-claim-audit.md)逐句核对结论，再用[投稿归档卡](../templates/09-submission-review-archive.md)锁定版本。发布材料时查[数据、代码与归档](#数据代码与归档)。 |
+
+## 从热门项目借鉴哪些具体做法
+
+**先让一个预测可以手算。** makemore 的 bigram 示例只需要理解当前字符和下一字符的关系。micrograd 的标量计算图则适合追踪一次 `backward()`。如果卡在“概率怎么算”，看前者并手填一行计数；如果卡在“权重为什么往这个方向更新”，看后者并手算一个导数。两项都能在增加模型复杂度前发现实现错误。[makemore](https://github.com/karpathy/makemore) · [micrograd](https://github.com/karpathy/micrograd)
+
+**从 Notebook 走到可复跑的实验。** scikit-learn 的常见错误章节用特征选择演示了数据泄漏。先划分，再把预处理放进每折训练的 Pipeline。等这段流程稳定后，参考 Made With ML 把同一工作负载从 Notebook 移到脚本。让两种入口读取同一划分，对齐预测条数及指标后再引入实验追踪。[scikit-learn 示例](https://scikit-learn.org/stable/common_pitfalls.html) · [Made With ML](https://github.com/GokuMohandas/Made-With-ML)
+
+**公平比较有时要求分别调参。** Tuning Playbook 区分研究变量、需要调优的干扰参数和固定参数。例如研究网络深度时，两个深度各自适用的学习率可能不同。先写清深度的候选值、两边可用的学习率搜索范围和预算，再锁定验证集选择规则。预算只够采用一个学习率时，在报告里写清这个限定条件。[Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook)
+
+**从展示图追到产生数字的命令。** Scientific Visualization 适合对照图和绘图代码选择刻度、单位与版面。Releasing Research Code 列出了依赖、训练、评测、预训练模型和结果表等发布材料。合起来的一次交接练习是让同伴选中报告中的一个点，从图注找到结果文件，再运行评测命令核对它。[Scientific Visualization](https://github.com/rougier/scientific-visualization-book) · [Releasing Research Code](https://github.com/paperswithcode/releasing-research-code)
 
 ## L0–L1：工具与计算机基础
 
@@ -64,6 +84,74 @@ Star、Fork 和榜单位置会变化，只能表示社区可见度，不能证�
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)<br>L2–L3 | **进入成本**：英文文档；需 Python、模型/API 凭据和任务所需环境，部分评测涉及费用与安全边界。<br>**吸收与边界**：用 dataset、solver、scorer 和日志组织 LLM/Agent 评测；预置 eval 和框架本身不能证明模型安全。 |
 | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)<br>L2–L3 | **进入成本**：英文文档；不同后端需额外安装 Torch、GPU 推理栈或 API 依赖。<br>**吸收与边界**：共享标准或自定义 YAML 任务，并固定 commit、模型参数和解析；公共 benchmark 不代表真实任务，不同后端结果需核验。 |
 | [RAGChecker](https://github.com/amazon-science/RAGChecker)<br>L2–L3 | **进入成本**：中英文教程；需 Python、RAG 结果和支持的模型/凭据，先建立可解释检索 baseline。<br>**吸收与边界**：分别诊断检索器和生成器；自动 claim-level 指标必须用人工小集校准，不能只报综合分数。 |
+
+## 按代码示例练习
+
+| 项目 | 阅读位置与练习产物 |
+| --- | --- |
+| [makemore](https://github.com/karpathy/makemore) | 从字符计数建立 bigram，再读同一预测任务的其他实现。 把一行计数转成下一字符的条件概率，手算一个留出样本的损失。<br>**进入成本**：英文 README；计数练习可用纸笔，运行上游训练脚本需要 Python 与 PyTorch。 完整模型的训练时间与计数示例不同。 |
+| [micrograd](https://github.com/karpathy/micrograd) | 沿标量计算图检查每个运算的局部梯度。 在 README 示例中改一个输入，先手算再与 backward 的结果比对。<br>**进入成本**：英文示例；需要基础 Python 与导数知识，可在 CPU 做标量练习。 标量算例只覆盖对应运算，张量形状和广播另行检查。 |
+| [Python Data Science Handbook](https://github.com/jakevdp/PythonDataScienceHandbook) | 按 NumPy、pandas、可视化和机器学习主题阅读可执行 Notebook。 选一个表格操作，在自己的小表上核对行数、缺失值和统计单位。<br>**进入成本**：英文书稿可在线阅读，运行对应 Notebook 需要 Python 与章节使用的库。 复用 Notebook 时核对教材版本与本地依赖。 |
+| [Scientific Visualization](https://github.com/rougier/scientific-visualization-book) | 结合图例与绘图代码学习刻度、布局与视觉编码。 从自己的结果文件重画一张图，标出单位、样本数与误差线含义。<br>**进入成本**：英文图册可在线阅读，复跑示例需要 Python、Matplotlib 和对应素材。 图的视觉样式无法决定采用哪种统计量。 |
+| [fastbook](https://github.com/fastai/fastbook) | 用 Notebook 将数据、学习器、预测与错误分析串起来。 选一个分类例子，手工核对两个误判样本和标签。<br>**进入成本**：英文 Notebook 可在线阅读，运行示例需相应版本的 fastai 和数据。 训练成本因章节、数据与模型而异。 |
+
+## 按任务查其余资源
+
+完整机器目录见 [tools.yml](../tools.yml)。上方各表按学习成本展开精选项目，下方列出其余入口及各自适合交付的产物。
+
+### 选题、检索与会议
+
+| 入口 | 用完留下什么 |
+| --- | --- |
+| [CosmosPaper](https://github.com/ulairii/cosmospaper) | 建立带原文链接、筛选理由和待核验项的小型候选论文集合。 |
+| [Cool Papers](https://papers.cool/) | 形成按任务筛选并回到原文核验的会议或 arXiv 论文清单。 |
+| [CCFDDL](https://ccfddl.com/) | 建立含官方 CFP、时区、截止时间和最后核验日期的投稿规则卡。 |
+| [CV Paper Portal](https://github.com/hongsong-wang/CV_Paper_Portal) | 形成与当前视觉任务相关且已回到正式论文版本的候选表。 |
+| [AI arXiv Paper Portal](https://github.com/hongsong-wang/AI_arXiv_Portal) | 形成带主题、版本日期、原文与代码状态的近期论文跟踪表。 |
+| [Paper Copilot](https://papercopilot.com/) | 建立经会议官网或 OpenReview 交叉核验的论文与评审信息记录。 |
+| [AI Conferences Info](https://github.com/george-gca/ai_conferences_info) | 形成按会议、年份和任务筛选，并回到原始页面核验的论文表。 |
+| [Best Papers of Top Venues](https://github.com/SarahRastegar/Best-Papers-Top-Venues) | 选择与当前问题相关的获奖论文，完成阅读卡并说明为何可借鉴。 |
+| [arXiv](https://arxiv.org/) | 保存 arXiv ID、版本日期、PDF 和正式发表版本之间的关系。 |
+| [Google Scholar](https://scholar.google.com/) | 记录完整查询式、筛选结果、引用追踪路径和原文核验状态。 |
+| [DBLP](https://dblp.org/) | 建立作者、论文、会议和正式书目版本的可核验主记录。 |
+| [OpenReview](https://openreview.net/) | 保存论文版本、公开评审、作者回复和最终决定的来源链接。 |
+| [Hugging Face Trending Papers](https://huggingface.co/papers/trending) | 形成带原文、日期、入选理由和待核验代码状态的近期候选论文表。 |
+| [OpenAlex](https://openalex.org/) | 保存查询条件、OpenAlex/DOI 等稳定标识、候选关系和回到原文或正式书目的核验记录。 |
+| [Zotero](https://www.zotero.org/) | 建立论文主记录、查询来源标签、阅读状态和版本链，使用合并而非直接删除的方式处理重复项。 |
+
+### 数据、代码与归档
+
+| 入口 | 用完留下什么 |
+| --- | --- |
+| [GitHub](https://github.com/) | 锁定作者仓库、commit、release、许可证和可重新运行的命令。 |
+| [Git LFS](https://git-lfs.com/) | 为确有版本需求的大文件建立跟踪规则，并记录远端、许可证和下载验证方式。 |
+| [DVC](https://github.com/treeverse/dvc) | 在数据或模型版本开始混乱时，让一次实验能够恢复到对应代码、配置与数据状态。 |
+| [Hugging Face Datasets](https://huggingface.co/datasets) | 建立数据卡，记录来源、许可证、revision、schema、划分与风险。 |
+| [Kaggle Datasets](https://www.kaggle.com/datasets) | 完成数据来源和许可证核验，并留下一个可运行的原型与数据卡。 |
+| [Zenodo](https://zenodo.org/) | 形成冻结 release、核验后的元数据、版本 DOI、许可证与引用说明。 |
+
+### AI 导师与开发辅助
+
+| 入口 | 用完留下什么 |
+| --- | --- |
+| [Ducktor](https://github.com/HKUSTDial/Ducktor) | 一条包含研究者初始判断、AI 建议和证据出处的复盘记录。 |
+| [DeepSeek-Ducktor](https://github.com/HKUSTDial/DeepSeek-Ducktor) | 从一张经验卡追到原始来源，再给自己的实验补一条适用条件。 |
+| [GitHub Copilot](https://github.com/features/copilot) | 保存 AI 建议、实际代码 diff、测试结果和未采纳理由。 |
+| [Google AI Studio](https://aistudio.google.com/) | 保存模型版本、提示词、参数、输入样本、输出和人工核验结果。 |
+
+### 语言模型与专项学习
+
+| 入口 | 用完留下什么 |
+| --- | --- |
+| [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) | 完成一课对应的可运行示例，并记录模型、数据、成本和安全边界。 |
+| [LLMs from Scratch](https://github.com/rasbt/LLMs-from-scratch) | 实现并解释一个从 tokenizer、注意力到训练或微调的最小模块。 |
+| [LLM Course](https://github.com/mlabonne/llm-course) | 按当前目标完成一条路线中的实验，并留下配置、日志与评估。 |
+| [Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | 建立版本化 prompt、测试集、指标和失败案例，而不是只保存技巧列表。 |
+| [OpenAI Cookbook](https://github.com/openai/openai-cookbook) | 运行一个与当前任务对应的最小示例，并改写为可测试、可替换模块。 |
+| [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 实现一个工具边界明确的 Agent 小任务，并记录轨迹、成本、失败和安全检查。 |
+| [nanochat](https://github.com/karpathy/nanochat) | 完成一次小规模训练或评估实验，保存数据、配置、日志、资源和结果。 |
+| [Datawhale LLM Cookbook](https://github.com/datawhalechina/llm-cookbook) | 完成一个中文 LLM 实践，并记录来源、配置、评估和适用边界。 |
+| [OpenAI Evals](https://github.com/openai/evals) | 建立任务特定的测试集、评分规则、基线、运行配置和误差分类。 |
 
 ## 如何吸收一个外部项目
 

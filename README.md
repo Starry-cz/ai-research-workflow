@@ -20,7 +20,7 @@
 
 ### 我想系统找课程、论文和工具
 
-浏览[GitHub 科研入门资源目录](docs/GITHUB_RESOURCE_CATALOG.md)。每个资源均标注适用阶段、进入成本和建议留下的产物。
+浏览[GitHub 科研入门资源目录](docs/GITHUB_RESOURCE_CATALOG.md)。按当前任务找入口，查看精选项目的语言、前置条件和第一次练习的产物。
 
 ---
 
@@ -308,6 +308,8 @@ research-project/
 
 本页只保留阶段地图。执行细节、通过条件和推荐产物统一放在[零基础 AI 科研核心工作流](docs/CORE_RESEARCH_WORKFLOW.md)，避免第一次访问就被数百行协议淹没。
 
+第一次做项目，可跟着[字符预测小课题](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程)从问题、手算基线走到结果报告。每一步都有可填写的模板。需要选工具时，再看[按任务整理的完整资源目录](docs/GITHUB_RESOURCE_CATALOG.md)。
+
 | 当前阶段 | 下一项可验收产物 |
 | --- | --- |
 | **0 项目台账** | 新项目直接建立入口；已有代码库按[最小接入指南](docs/ADOPT_WORKFLOW_IN_EXISTING_PROJECT.md)先映射现有记录，只补缺口，不维护第二套台账。 |
@@ -439,6 +441,7 @@ research-project/
 - **开始复现已有论文代码**：[真实代码库最小接入](docs/ADOPT_WORKFLOW_IN_EXISTING_PROJECT.md)
 - **遇到报错或重复失败**：[调试与求助卡](templates/10-debug-help-request.md)
 - **整理课程与外部项目**：[GitHub 科研入门资源目录](docs/GITHUB_RESOURCE_CATALOG.md)
+- **用 AI 后怎样检查自己学会了什么**　[用数据划分、论文读图或梯度计算做一次独立练习](docs/BEGINNER_METHODS_AND_TOOLS_KB.md#用一次独立作答检查自己学会了什么)
 - **按当前问题选择方法和工具**：[零基础方法与工具知识库](docs/BEGINNER_METHODS_AND_TOOLS_KB.md)
 
 **基础与学习**

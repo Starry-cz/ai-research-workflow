@@ -4,6 +4,86 @@
   "schema": "问题—方法—工具—最小产物—验证—边界",
   "entries": [
     {
+      "id": "mentor-decision-replay",
+      "question": "AI 导师提了建议，我怎样知道自己学会了？",
+      "stage": "研究决策",
+      "level": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "activation": "立即",
+      "method": "先写自己的预测，请 AI 只追问一个理由，再核对原文或运行结果，记录最终由谁决定。下一次换个样本独立回答。",
+      "minimum_output": "一段含原判断、AI 建议、决策者、证据位置和迁移题答案的笔记。",
+      "verification": "第一次能指出证据，第二次关掉对话后能独立判断条件改变是否影响结论。",
+      "boundary": "导师插件可选。私有材料的共享范围由项目负责人决定。",
+      "tool_ids": [
+        "supervisor-skills",
+        "ducktor",
+        "deepseek-ducktor",
+        "scikit-learn-mooc"
+      ],
+      "guide": "docs/BEGINNER_METHODS_AND_TOOLS_KB.md",
+      "source_urls": [
+        "https://github.com/HKUSTDial/Ducktor",
+        "https://github.com/HKUSTDial/DeepSeek-Ducktor",
+        "https://github.com/HKUSTDial/Supervisor-Skills",
+        "https://github.com/INRIA/scikit-learn-mooc"
+      ],
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "paper-figure-recall",
+      "question": "合上论文后，怎样独立解释一张结果图？",
+      "stage": "文献阅读",
+      "level": [
+        "L1",
+        "L2"
+      ],
+      "activation": "立即",
+      "method": "选一张与自己课题相关的图。遮住图注写下横纵轴、对照组和最窄的结论，再打开正文检查遗漏。",
+      "minimum_output": "一张标有图号、实验条件、对照、修正前后解释的阅读卡。",
+      "verification": "换同文另一幅图，指出缺少哪一组对照会让自己的解释失效。",
+      "boundary": "机制解释需要额外证据。跨论文比较前应核对评测协议。",
+      "tool_ids": [
+        "papers-we-love",
+        "learning-research"
+      ],
+      "guide": "docs/BEGINNER_METHODS_AND_TOOLS_KB.md",
+      "source_urls": [
+        "https://github.com/papers-we-love/papers-we-love",
+        "https://github.com/pengsida/learning_research",
+        "https://github.com/HKUSTDial/Supervisor-Skills"
+      ],
+      "verified_on": "2026-12-10"
+    },
+    {
+      "id": "gradient-by-hand",
+      "question": "第一次看反向传播，如何核对 AI 给的梯度？",
+      "stage": "公式与实现",
+      "level": [
+        "L1",
+        "L2"
+      ],
+      "activation": "立即",
+      "method": "先手算一个标量损失的导数，再用自动微分或中心差分对同一个输入求值，最后换一个输入预测符号。",
+      "minimum_output": "手算式、输入、预期值、计算结果，以及一次新输入的预测。",
+      "verification": "同一光滑函数上核对数值与符号，出现偏差先检查链式法则与步长。",
+      "boundary": "单点相符只检查该算例，无法验证整个训练流程。",
+      "tool_ids": [
+        "pumpkin-book",
+        "d2l-zh"
+      ],
+      "guide": "docs/BEGINNER_METHODS_AND_TOOLS_KB.md",
+      "source_urls": [
+        "https://github.com/karpathy/micrograd",
+        "https://github.com/datawhalechina/pumpkin-book",
+        "https://github.com/d2l-ai/d2l-zh",
+        "https://github.com/pytorch/tutorials"
+      ],
+      "verified_on": "2026-12-10"
+    },
+    {
       "id": "first-github-loop",
       "question": "不会 GitHub，怎样完成第一次可检查的协作闭环？",
       "stage": "工具与协作",

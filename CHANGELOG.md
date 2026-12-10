@@ -6,6 +6,8 @@
 
 ### Added
 
+- 完整流程新增字符预测案例，连接七个项目阶段、交付模板与验收。资源目录增加热门项目阅读笔记、代码练习以及全部工具的任务入口。
+
 - 新增零基础 AI 科研方法与工具知识库，以 11 张任务型知识卡连接问题、方法、启用时机、最小产物、验证、边界和工具；
 - 新增零依赖知识库查询脚本，并补充 GitHub Skills、uv、JupyterLab、scikit-learn MOOC、The Turing Way、OpenAlex、MLflow、Inspect AI、lm-evaluation-harness、RAGChecker 与 Zenodo；
 - Skill 新增方法与工具渐进加载参考，仓库验证增加知识卡结构、工具引用、指南路径和人读入口一致性检查；
