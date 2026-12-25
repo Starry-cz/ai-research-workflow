@@ -22,6 +22,8 @@ L0 工具链 → 第一次可审计实验演练 → 第一个 ML 闭环
 | --- | --- |
 | 不会终端、Git 或 Python 环境 | [L0 工具链起步](L0_TOOLCHAIN_START.md) |
 | 能运行 Notebook，但不理解训练、验证与测试 | [第一个机器学习闭环](ML_FIRST_LOOP.md) |
+| 能运行脚本，想亲手验证一个预测 | [字符预测实验与七阶段示例](CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程) |
+| 想让 AI 带练或检查现有实验 | [调用 Skill 与检索资源](../README.md#用-codex-辅助科研) |
 | 有基础但不知道选什么方向 | [方向选择决策树](DIRECTION_FIRST_CHOICE.md) |
 | 刚接到导师或团队的第一项任务 | [第一项任务授权边界](FIRST_MENTOR_TASK_BOUNDARY.md) |
 | 已有题目，准备执行完整项目 | [核心科研工作流](CORE_RESEARCH_WORKFLOW.md) |

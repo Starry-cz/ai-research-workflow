@@ -1,6 +1,6 @@
 # 零基础 AI 科研方法与工具知识库
 
-这不是新的必修书单，而是按当前问题查询的决策入口。方法负责说明怎样做，工具只在能降低当前成本时启用；原有条目的核对日期为 2026-08-12，新增练习单独注明资料核对日期。
+按问题查方法，按项目名查工具。想动手时可从[字符预测实验](CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程)开始。原有条目的核对日期为 2026-08-12，新卡在 JSON 中标注各自的核对日期。
 
 机器可读条目保存在 [`knowledge-base.json`](../knowledge-base.json)，终端查询脚本为 [`query_knowledge_base.py`](../scripts/query_knowledge_base.py)。例如：
 
@@ -8,6 +8,8 @@
 python scripts/query_knowledge_base.py --query 文献
 python scripts/query_knowledge_base.py --level L0 --activation 立即
 python scripts/query_knowledge_base.py --activation 专项研究
+python scripts/query_knowledge_base.py --query "复现范围"
+python scripts/query_knowledge_base.py --tools --query "中文 分组" --level L1
 ```
 
 ## 三层启用规则
@@ -17,6 +19,44 @@ python scripts/query_knowledge_base.py --activation 专项研究
 | **立即** | 当前动作本身就需要，且能在一次练习中留下可验证产物。 |
 | **规模增长后** | 手工方式已经出现重复、混乱或交接成本，再引入追踪、版本或归档系统。 |
 | **专项研究** | 只有明确开展 LLM、Agent 或 RAG 评测时启用，不进入通用零基础前置。 |
+
+## 从第一次选题到组会
+
+### `first-research-question` · 选题只有一个方向，怎样缩小成第一个问题？
+
+把“我想做推荐系统”缩小到“预测新用户的首次选择时，候选模型能否在同一批用户上超过热门榜的命中率？”先确认是否有新用户可用的输入，再写下失败时准备检查什么。
+
+**自查**　同伴能用这句话说明两组分别做什么，什么结果会否定预期。[操作指南](DIRECTION_FIRST_CHOICE.md) · [项目示例](https://github.com/pengsida/learning_research)
+
+### `first-independent-comparison` · 只有 CPU，怎样脱离教程独立做一次对照实验？
+
+对着代码能跟上时，先关掉输出，用自己的话预测下一步。跑完第一组词后，把评测词换一组，看看训练中有用的规律到哪里会失效。
+
+**自查**　手算其中一个字符的负对数概率，再解释两组模型排序为何相反。[操作指南](CORE_RESEARCH_WORKFLOW.md) · [项目示例](https://github.com/karpathy/makemore)
+
+### `split-by-deployment` · 同一用户有多行时，如何划分数据避免泄漏？
+
+一张表里有 20 人、每人 5 条记录。对新用户任务，检查重叠用户数；对下一次行为任务，检查时间边界。即使随机种子相同，这两个问题也需要各自的划分。
+
+**自查**　预测新用户时检查身份交集为空。预测未来时抽查样本，确认训练可见时间早于预测时点。[操作指南](DATASET_FIRST_AUDIT.md) · [项目示例](https://github.com/datawhalechina/joyful-pandas)
+
+### `reproduction-scope` · 重画了一张论文图，怎么说明复现范围？
+
+先圈出作者提供的结果文件，再从绘图函数往前找。若只读取作者预先算好的数，汇报就写“根据作者公开结果重绘”。若还运行了模型，补上权重、数据和评分脚本。
+
+**自查**　换一位同伴根据记录说出哪些数字由你算出，哪些来自已有文件。[操作指南](BASELINE_STABILIZATION_GATE.md) · [项目示例](https://github.com/mlfoundations/model-soups)
+
+### `fair-model-selection` · 候选方法调参多次，怎样公平比较默认基线？
+
+假设候选选了十组里最好的一次，基线只跑默认参数。先报告这两个配置的观察，再给基线安排可比的验证机会。若预算不足，明确当前比较范围。
+
+**自查**　检查两边是否都有可比的选择机会，并能从全部尝试重建最终选择。[操作指南](FAIR_TUNING_BUDGET.md) · [项目示例](https://github.com/google-research/tuning_playbook)
+
+### `first-research-report` · 组会只有一张结果图，第一份研究报告怎么写？
+
+用一句话写清比较对象和条件，报告图中最关键的差异和一个例外。最后提出下一项具体检查，例如改用按用户划分后，差异是否仍在。
+
+**自查**　请同伴从图中选一个数，找到原始运行和重算方式。读者应能指出结论的适用条件。[操作指南](RESULT_TO_CLAIM.md) · [项目示例](https://github.com/zlab-princeton-internal/writing-guide)
 
 ## 用一次独立作答检查自己学会了什么
 

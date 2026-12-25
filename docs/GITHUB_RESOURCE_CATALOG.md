@@ -1,18 +1,45 @@
-# 可参考的 GitHub 科研入门资源
+# AI 科研资源库
 
-这份目录用于扩展学习，不是必须全部完成的书单。先从根目录 README 的 L0–L3 入口判断当前阶段，每次只选择一个主资源，并留下可运行作业、阅读卡、复现记录或实验报告。
+从手里的材料出发，选一个任务，按建议的章节做一次练习。完整项目见[核心工作流](CORE_RESEARCH_WORKFLOW.md)，选题、复现、评测和写作的具体做法见[知识库](BEGINNER_METHODS_AND_TOOLS_KB.md)。
 
-Star、Fork 和榜单位置会变化，只能表示社区可见度，不能证明内容正确、适合当前任务或仍被维护。本目录不按 Star 排名。精选项目给出“进入成本”，帮助你在点开前判断主要语言、最低前置、账号或算力要求；费用、服务条款和依赖仍会变化，使用当天必须回到项目 README 与官方页面复核。
+从仓库根目录可按项目名、任务、语言说明或能力等级检索全部入口。关键词按空格拆分并同时匹配。费用、许可和依赖以实际使用时的官方说明为准。
+
+```text
+python scripts/query_knowledge_base.py --tools --query "中文 分组" --level L1
+python scripts/query_knowledge_base.py --tools --query "Model Soups"
+```
 
 ## 从任务找到第一份资料
 
 | 我现在要做什么 | 先打开哪里 |
 | --- | --- |
 | 第一次运行代码 | 打开[仓库演练](../examples/first-workflow-drill/README.md)。遇到环境、Git 或 Python 问题时查[工具基础](#l0l1工具与计算机基础)。 |
+| 跟着课做过，想独立完成 | 从[课程作业到第一份研究报告](#从课程作业到第一份研究报告)选择一个薄弱环节。用一条实际预测或一张图核对。 |
 | 学会一个能解释的模型 | 从[学习资源](#l0l2机器学习与深度学习)选经典机器学习或深度学习，再用[代码示例](#按代码示例练习)核对一个预测。 |
 | 选题并读第一篇论文 | 到[论文入口](#选题检索与会议)找候选，再到[阅读指南](#l1l3论文阅读与科研能力)选方法。留下题目、原文版本和一个仍待解释的结果。 |
 | 复现或改进已有结果 | 从[复现与实验工程](#l2l3复现实验与研究工程)查训练、评测或调参。保存命令、配置、比较对象和失败记录。 |
 | 准备组会、投稿或交接 | 用[结果审计卡](../templates/15-result-claim-audit.md)逐句核对结论，再用[投稿归档卡](../templates/09-submission-review-archive.md)锁定版本。发布材料时查[数据、代码与归档](#数据代码与归档)。 |
+
+## 从课程作业到第一份研究报告
+
+**有代码，离开教程就不会做。** 微软课程用课前题、练习和课后题检查理解。fast.ai 提供保留代码、去掉讲解和输出的 clean 版本。结合两种设计，先写出某个单元格的预期，再运行，最后只改输入中一个条件，解释为什么结果变化。把判断失误的那一处记进学习笔记。[微软数据科学课程](https://github.com/microsoft/Data-Science-For-Beginners) · [fast.ai clean](https://github.com/fastai/course22/tree/master/clean) · [Zero to Hero](https://github.com/karpathy/nn-zero-to-hero)
+
+**有论文，想知道复现到哪算完成。** Model Soups 作者已保存部分结果，可以从结果文件直接生成图。比较两份公开复现报告，找出各自复用的输入与实际重新执行的步骤。组会展示时，用“从作者的结果重绘图”“用公开权重重新评测”或“重新训练并评测”准确描述自己的工作。[论文代码](https://github.com/mlfoundations/model-soups) · [复现报告](https://rescience.github.io/read/)
+
+**有分数，准备第一次组会。** 用一页说明问题、对照、实际结果和仍待解释的差异。请同伴指出图里比较的是谁、误差线代表什么、哪句话需要额外证据。再回到实验记录修订图注和结论。[写作与讨论](https://github.com/zlab-princeton-internal/writing-guide) · [图表排版](https://github.com/cmu-ci-lab/writing)
+
+| 资料 | 推荐章节、练习与前置条件 |
+| --- | --- |
+| [Data Science for Beginners](https://github.com/microsoft/Data-Science-For-Beginners) | 第 8 课讨论如何处理缺失、错误和不完整数据。取十行样本，记下清洗前后行数和每条删除规则。<br>**进入成本**：英文课程可在线读，实操需数据表和相应的 Python 环境。先确认缺失原因，保留原始数据。 |
+| [Joyful Pandas](https://github.com/datawhalechina/joyful-pandas) | 第四章练分组，第七章练缺失数据，第十章看时间序列。按用户分组，对比总行数、用户数和跨集合重复用户数。<br>**进入成本**：中文习题，可用自己的小表在本地 Python 和 pandas 上练习。划分单位由预测对象决定。 |
+| [fast.ai course22](https://github.com/fastai/course22) | clean 目录提供去掉讲解与输出的课程 Notebook。先预测单元格结果，重启内核后从头运行，记录第一个偏差。<br>**进入成本**：英文材料，需基础 Python，Notebook 的模型训练开销因课而异。按具体课程版本核对依赖与数据。 |
+| [ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp) | 第 4 模块覆盖混淆矩阵、分类指标、类别不平衡和交叉验证。用同一批验证预测比较两个阈值的漏报与误报。<br>**进入成本**：英文课程，需基础编程和分类模型输出，指标练习用 CPU 即可。选阈值用验证集，最终效果留给独立样本。 |
+| [scikit-learn CV](https://scikit-learn.org/stable/modules/cross_validation.html) | 按任务对照分组与时间顺序划分。列出每折训练与评价对象的交集，或训练结束和预测开始时间。<br>**进入成本**：英文文档可在线阅读，运行划分示例需 Python 和 scikit-learn。组隔离与未来预测可能要同时满足。 |
+| [Research4CSBeginners](https://github.com/SecureNexusLab/Research4CSBeginners) | 第 3 章从论文定位代码、数据、环境和运行命令。给一行论文结果标出仓库版本、命令、数据和缺失项。<br>**进入成本**：中文手册，预检只需浏览器，实际复跑依赖原项目的数据和算力。具体参数以原论文与对应代码版本为准。 |
+| [Model Soups](https://github.com/mlfoundations/model-soups) | Code 节拆开模型下载、独立评测、权重组合与绘图。追踪一张图用到的 JSONL，列出自行运行和复用的步骤。<br>**进入成本**：英文说明。阅读现成数据可只用浏览器，模型评测还需权重、数据与算力。上游重跑步骤会重建相应文件，操作前使用独立副本。 |
+| [ReScience C](https://rescience.github.io/read/) | 可按原题找到复现报告，部分条目同时给出代码和公开评审。摘出一条原主张、一处复现偏差及报告给出的解释。<br>**进入成本**：英文论文目录，阅读报告通常只需浏览器，逐项复跑成本另计。以对应报告实际重做的步骤为准。 |
+| [ZLab Writing Guide](https://github.com/zlab-princeton-internal/writing-guide) | 对照文章结构与结论部分，检查如何解释发现的意义。将一句泛化表述改写为带数据、对照、局限的结论。<br>**进入成本**：英文实验室指南，准备一段自己的摘要或结论即可练习。排版和篇幅以目标会议当期要求为准。 |
+| [CIRL Writing](https://github.com/cmu-ci-lab/writing) | Figures and tables 节讨论图注、字体、栏宽与版面。按最终栏宽检查一张图，补上统计单位、图例与读图结论。<br>**进入成本**：英文材料，审读可使用现有图稿，复用排版代码需准备相应 LaTeX 环境。指南偏视觉和图形学，示例尺寸依赖模板。 |
 
 ## 从热门项目借鉴哪些具体做法
 

@@ -8,13 +8,16 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+if __package__:
+    from .tool_catalog import parse_tools
+else:
+    from tool_catalog import parse_tools
+
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
-TOOL_START = re.compile(r"^  - id:\s*([a-z0-9][a-z0-9-]*)\s*$")
-TOOL_FIELD = re.compile(r"^    ([a-z][a-z0-9_]*):\s*(.+?)\s*$")
 LITERATURE_TOOL_IDS = {
     "ai-arxiv-portal",
     "ai-conferences-info",
@@ -42,6 +45,16 @@ ALLOWED_RESEARCH_ROLES = {
     "version-history",
 }
 CURATED_GITHUB_RESOURCE_IDS = {
+    "data-science-for-beginners",
+    "joyful-pandas",
+    "fastai-course22",
+    "ml-zoomcamp",
+    "scikit-learn-validation",
+    "research4csbeginners",
+    "model-soups",
+    "rescience-reports",
+    "zlab-writing",
+    "cmu-writing",
     "makemore",
     "micrograd",
     "python-data-science-handbook",
@@ -373,21 +386,7 @@ def validate_tools_catalog() -> tuple[int, set[str]]:
     if not re.search(r'^last_verified:\s*"\d{4}-\d{2}-\d{2}"\s*$', text, flags=re.MULTILINE):
         raise ValidationError("tools.yml 缺少 YYYY-MM-DD 格式的 last_verified")
 
-    entries: list[dict[str, str]] = []
-    current: dict[str, str] | None = None
-    for line in text.splitlines():
-        start_match = TOOL_START.match(line)
-        if start_match:
-            if current is not None:
-                entries.append(current)
-            current = {"id": start_match.group(1)}
-            continue
-        field_match = TOOL_FIELD.match(line)
-        if current is not None and field_match:
-            current[field_match.group(1)] = field_match.group(2)
-    if current is not None:
-        entries.append(current)
-
+    entries = parse_tools(text)
     require_fields = {
         "id",
         "name",
@@ -613,6 +612,7 @@ def validate_skill_package() -> None:
         skill_dir / "references" / "evidence-and-ai.md",
         skill_dir / "references" / "methods-and-tools.md",
         skill_dir / "references" / "template-routing.md",
+        skill_dir / "scripts" / "character_baseline.py",
     ]
     missing_files = [
         str(path.relative_to(REPOSITORY_ROOT)) for path in required_files if not path.exists()
@@ -628,12 +628,23 @@ def validate_skill_package() -> None:
         "references/methods-and-tools.md",
         "references/template-routing.md",
         "assets/core-templates.md",
+        "scripts/character_baseline.py",
     ]
     missing_links = [link for link in required_links if link not in skill_text]
     if missing_links:
         raise ValidationError(f"Skill 未提供渐进加载入口：{missing_links}")
     if len(skill_text.splitlines()) > 200:
         raise ValidationError("SKILL.md 超过 200 行，应将细节下沉到 references")
+
+    # 独立安装只复制 Skill 目录，仓库内可用的跨目录链接可能在用户项目中失效。
+    for page in skill_dir.rglob("*.md"):
+        for match in MARKDOWN_LINK.finditer(page.read_text(encoding="utf-8")):
+            target = match.group(1).strip("<>").split("#", 1)[0]
+            if not target or target.startswith(("https://", "http://", "mailto:")):
+                continue
+            path = Path(unquote(target))
+            if path.is_absolute() or not (page.parent / path).resolve().is_relative_to(skill_dir):
+                raise ValidationError(f"{page.name} 依赖 Skill 包外路径：{target}")
 
     agent_text = required_files[0].read_text(encoding="utf-8")
     required_agent_fragments = [

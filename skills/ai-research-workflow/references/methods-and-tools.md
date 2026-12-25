@@ -1,49 +1,37 @@
-# 方法与工具选择
+# 入门路径与资源选择
 
-当用户问“从哪里学”“用什么工具”“下一步做什么”或准备引入新平台时读取本页。先选方法，再决定工具；不要按 Star 或功能数量推荐。
+读者从已经能独立完成的动作往后走。时间只够一次练习时，优先做表中一个动作并检查产物。已拿到论文的人可从“对照原文”直接开始。
 
-## 选择循环
+## 按任务跳转
 
-1. 写清当前阻塞、已有材料、能力等级和本轮产物。
-2. 判断工具属于立即、规模增长后还是专项研究。
-3. 先用现有能力完成最小试用，不迁移整个项目。
-4. 检查输出能否回到代码、数据、来源、配置或日志。
-5. 记录采用、暂缓或拒绝，以及重新评估的触发条件。
-
-## 立即可用
-
-| 问题 | 方法与最低产物 |
+| 当前任务 | 从哪里学，怎样算完成 |
 | --- | --- |
-| 第一次使用 GitHub | 在练习仓库完成 branch、commit、Pull Request 和 merge；留下可检查历史。 |
-| Python 环境不稳定 | 记录解释器、独立环境和依赖；重启内核后从头运行；留下环境文件和日志。 |
-| 不理解 ML 评价 | 从小型数据、简单 baseline、固定划分和主指标开始；留下完整 Notebook。 |
-| 文献越搜越乱 | 分开发现、书目、原文和管理；留下检索日志、稳定标识和主记录。 |
-| 论文读不完 | 第一遍筛选、第二遍理解、第三遍只给核心论文；留下阅读层级和证据位置。 |
-| 项目准备开始 | 同时规划数据、环境、评测、权限和复跑；留下 Research Brief 与运行入口。 |
+| 第一次用 Git | 先在个人练习仓库找到变更行和提交记录。有 GitHub 账号时可再练一次分支和合并。[GitHub Skills](https://github.com/skills/introduction-to-github) |
+| 看懂数据 | 用一小张表说清每行代表谁、同一对象出现几次、哪列有缺失。中文读第四章分组和第七章缺失数据，英文从第 8 课准备数据开始。[Joyful Pandas](https://github.com/datawhalechina/joyful-pandas) · [Data Science for Beginners](https://github.com/microsoft/Data-Science-For-Beginners) |
+| 做第一次预测 | 先选下方字符练习。已有 Python 基础和表格数据可用 Pipeline 学习预处理与评测，手工检查一条误判。[scikit-learn MOOC](https://github.com/INRIA/scikit-learn-mooc) |
+| 课程看得懂，自己写不出 | 英文课程用 clean 版 Notebook，先逐格预测输入输出，再重启内核复跑。需要理解梯度时，从一个标量运算回推。[fast.ai](https://github.com/fastai/course22/tree/master/clean) · [micrograd](https://github.com/karpathy/micrograd) |
+| 确定题目 | 从一次实际失败写出对象、比较对象、约束与预期变化。用一篇近邻论文反驳自己的新颖性判断。[Learning Research](https://github.com/pengsida/learning_research) · [Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) |
+| 对照原文 | 先按题目和引用筛选，再对核心论文定位图号、输入、公式、评测和代码。输出一条原文到代码的对应关系。[检索与阅读](https://github.com/qiyuangong/How_to_Search_and_Read_a_Paper) · [带注释的实现](https://github.com/labmlai/annotated_deep_learning_paper_implementations) |
+| 选择复现范围 | 用一张图倒查保存的结果、模型权重和训练数据。只有作者的结果文件时，可检查绘图和聚合；有权重及评测数据时，可独立算分；从初始化开始才涉及重训。[Model Soups](https://github.com/mlfoundations/model-soups) · [公开复现报告](https://rescience.github.io/read/) |
+| 做受控比较 | 先列改变的因素、每组可调的参数及固定条件。预算相同时记录失败和所有候选，按预设验证规则挑选。[Tuning Playbook](https://github.com/google-research/tuning_playbook) |
+| 写出结论 | 把对照、指标、样本、局限写在图旁。让同伴从报告里挑一个数，依说明找到产生它的命令。[写作指南](https://github.com/zlab-princeton-internal/writing-guide) · [研究代码发布](https://github.com/paperswithcode/releasing-research-code) |
 
-推荐入口：GitHub Skills、Jupyter、scikit-learn MOOC、OpenAlex、Zotero、The Turing Way。外部信息使用前核验当前官方说明。
+## 字符预测练习
 
-## 规模增长后
+仅需 Python 3 标准库。下面的命令从 Skill 目录运行，其他工作目录请使用脚本的实际绝对路径。脚本只读内置的教学词表，结果输出到终端。
 
-- **环境依赖反复冲突**：再评估 uv 等锁定方案；已有稳定项目不要无理由迁移。
-- **实验数量无法手工比较**：再引入 MLflow；数据身份复杂时评估 DVC。
-- **成果准备公开和引用**：完成复跑、权限与许可证决定后，再配置 CITATION.cff、release 和 Zenodo。
+1. **先预测**　训练词是 `aaaa, ab, bbbb, ba`。候选字符只有 a 和 b。每个词从第二个字符开始预测，词与词之间断开。只看全局时，两个字符各出现 4 次。看前一个字符时，a 后接 a 有 3 次、接 b 有 1 次。每格加一平滑，得到 P(b|a) = 2/6。请预测重复字符占多数时哪种模型更有利。
+2. **核验**　运行 `python scripts/character_baseline.py --case repeat`。在 `aaa, bbb, aab, bba` 中圈出 8 个预测位置。用自然对数计算每个真实后继的 −ln(p)，取平均，越小越好。检查脚本给出的受益和受损位置数。
+3. **换例**　把评测词换为 `aba, bab, abb, baa`，训练词和算法保持相同。先判断结果方向，再运行 `python scripts/character_baseline.py --case switch`。让读者用相邻字符的重复比例解释差异。
 
-这些工具只管理身份、检索或归档，不自动证明实验公平、结论正确或材料可公开。
+**核对依据**　全局模型始终给真实字符 1/2，条件模型对重复给 2/3，对切换给 1/3。第一组有 6 次重复、2 次切换，第二组相反。手算可用这两个频次对损失加权。每组只有四个构造词，结论限定在这两组。计数思路参考 [makemore](https://github.com/karpathy/makemore)。
 
-## 专项研究
+## 研究判断与工具
 
-- **LLM / Agent 评测**：使用 Inspect、lm-evaluation-harness 或任务自建脚本；冻结任务、prompt、模型/API、scorer、成本与重复运行。
-- **RAG 诊断**：使用 RAGChecker 或等价模块化指标；分开召回、排序、上下文利用、生成和引用。
+- **AI 辅导**　请读者复述一项决定的理由，再换一个条件考查。例如从预测新用户换成预测老用户未来行为，追问哪个字段会泄漏。记录初判、建议、证据与修正。普通笔记即可，需项目内长期追踪时再看 [Ducktor](https://github.com/HKUSTDial/Ducktor) 或 [DeepSeek-Ducktor](https://github.com/HKUSTDial/DeepSeek-Ducktor)。
+- **工具升级**　多次重建环境有冲突时考虑 uv。手工记录难以追踪多轮运行时考虑 MLflow，版本化大文件时考虑 DVC。先试一项已有任务，确认同伴能从记录找回配置和结果。
+- **专项评测**　LLM 或 Agent 需任务集和评分器时考虑 Inspect 或 lm-evaluation-harness；检索与生成难以分责时考虑 RAGChecker。模型评分需用人工样例核对。
 
-公共 benchmark 与自动 judge 只能作为评测组件。必须保留人工校准、任务适配和错误分类。
+## 在完整仓库内查询
 
-## 在仓库内查询
-
-如果根目录存在 `knowledge-base.json`，优先运行：
-
-```powershell
-python scripts/query_knowledge_base.py --query "当前问题关键词"
-```
-
-查询结果用于选择入口，最终要求仍以当前项目材料、官方来源和实际运行证据为准。Skill 独立安装时使用本页，不假设根目录知识库存在。
+在工具库根目录按任务查知识卡，例如 `python scripts/query_knowledge_base.py --query 复现范围`。查工具用 `python scripts/query_knowledge_base.py --tools --level L1 --query 分组`。独立安装时直接使用上表。

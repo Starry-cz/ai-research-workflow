@@ -1,32 +1,15 @@
 # AI 科研工作流工具库
 
-> 面向零基础学习者的 AI / 计算机科研入门库：从第一次可检查运行，到论文复现、实验改进与研究表达。
+从第一次运行 Python 开始，选一个能验证的问题，读懂论文中的一个结果，做一次公平比较，最后写出一页研究报告。
 
-[开始默认路径](#第一次来默认从这里开始) · [按当前状态选择](#30-秒选择入口) · [查询方法与工具](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [查看全部指南](docs/README.md) · [浏览资源目录](docs/GITHUB_RESOURCE_CATALOG.md)
-
-**Codex Skill**：可安装目录位于 [`skills/ai-research-workflow/`](skills/ai-research-workflow/SKILL.md)。将该目录复制到个人 Codex Skills 目录后，使用 `$ai-research-workflow`，可让 Codex 根据当前材料选择研究阶段、生成最小产物并给出可验证的下一步。
-
----
+[第一次使用](#第一次来默认从这里开始) · [跟做一个课题](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程) · [查方法](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [找资源](docs/GITHUB_RESOURCE_CATALOG.md) · [调用 Skill](#用-codex-辅助科研)
 
 ## 先选一个入口
 
-### 我刚开始，还没有可运行项目
-
-从[零基础默认路径](#第一次来默认从这里开始)开始。先确认工具链、运行一次小实验，再决定是否进入机器学习、论文或真实项目。
-
-### 我已经拿到代码、任务或实验结果
-
-打开[30 秒选择入口](#30-秒选择入口)，按“导师任务、论文复现、结果分析或重复失败”进入对应工作流。
-
-### 我想系统找课程、论文和工具
-
-浏览[GitHub 科研入门资源目录](docs/GITHUB_RESOURCE_CATALOG.md)。按当前任务找入口，查看精选项目的语言、前置条件和第一次练习的产物。
-
----
-
-**研究主线**：方向 → 论文 → 代码 → baseline → 单变量实验 → 研究报告。
-
-> **使用边界**：AI 可以帮助检索、解释、配置环境、阅读代码和检查遗漏；研究者必须理解并核验论文、代码、数据、实验和结论。
+- **刚接触编程**　先找到解释器、配置、日志和结果。[第一次运行](#第一次来默认从这里开始)
+- **能跑代码，还没选题**　用 CPU 比较两个模型，解释为什么换一组样本后结果反转。[字符预测练习](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程)
+- **已有导师任务、论文或实验**　从当前材料接着做。[30 秒选择入口](#30-秒选择入口)
+- **想查一项具体方法**　例如怎样选对照、怎样证明划分可靠、怎样汇报负结果。[方法知识库](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [全部指南](docs/README.md)
 
 ## 第一次来：默认从这里开始
 
@@ -244,7 +227,7 @@ research-project/
 
 | 阶段与主要任务 | 产物与完成标准 |
 | --- | --- |
-| **M1 工具与环境** | **任务**：终端、Git、Python 环境、Jupyter。<br>**产物**：环境文件、运行日志、第一次 commit。<br>**完成**：能独立重建环境并运行脚本。 |
+| **M1 工具与环境** | 用终端、Git 和独立 Python 环境运行脚本。保留环境记录、日志和第一次本地提交，能在新环境复跑。使用 Notebook 时再配置 Jupyter。 |
 | **M2 数据与机器学习** | **任务**：Python 数据处理与机器学习基本概念。<br>**产物**：小数据集训练与评价 Notebook。<br>**完成**：能解释数据划分、loss 和指标。 |
 | **M3 深度学习基础** | **任务**：PyTorch、张量、梯度与训练循环。<br>**产物**：一个可过拟合小样本的模型。<br>**完成**：能解释输入输出 shape 和梯度来源。 |
 | **M4 方向与 baseline** | **任务**：按[方向选择决策树](docs/DIRECTION_FIRST_CHOICE.md)扫描候选并筛选论文。<br>**产物**：任务句、非目标、研究简报、候选表和资源预算。<br>**完成**：选出一篇适合复现的 baseline，并保留备选。 |
@@ -427,11 +410,26 @@ research-project/
 
 零基础阶段建议采用“AI 执行子任务、研究者通过门控”的协作方式。在 G1–G4 质量门控、数据或评价协议变化、实验结果解释和最终对外发布前必须暂停人工审核，不应默认自动批准。
 
+## 用 Codex 辅助科研
+
+将完整的 [ai-research-workflow 目录](skills/ai-research-workflow/SKILL.md)复制到个人 Codex Skills 目录，保留其中的 `agents/`、`assets/`、`references/` 和 `scripts/`。安装后可直接用下面任一句开始。
+
+```text
+$ai-research-workflow 我只有 CPU 和 15 分钟。用随包的字符预测练习带我做一次对照，先让我预测。
+$ai-research-workflow 我有论文和代码。帮我找出表 2 的输入、评测入口和能独立验证的部分。
+$ai-research-workflow 我要汇报这组实验。请检查两边的调参机会，帮我写一句证据支持的结论。
+```
+
+独立使用时，Skill 自带[学习路径与练习](skills/ai-research-workflow/references/methods-and-tools.md)和[六张轻量模板](skills/ai-research-workflow/assets/core-templates.md)。在完整仓库根目录，还能用 Python 直接查方法和资源。多关键词用空格分开。
+
+```text
+python scripts/query_knowledge_base.py --query 复现范围
+python scripts/query_knowledge_base.py --tools --query "中文 分组" --level L1
+```
+
 ## 工具与入口导航
 
 按当前任务选择一个主入口，完成表中产物后再决定是否扩展。不确定该采用什么方法或何时引入工具时，先查[零基础 AI 科研方法与工具知识库](docs/BEGINNER_METHODS_AND_TOOLS_KB.md)；需要浏览完整外部项目时再进入[GitHub 科研入门资源目录](docs/GITHUB_RESOURCE_CATALOG.md)。两者都按任务与进入成本组织，不按 Star 排名。
-
-需要由 AI 按研究阶段持续协作时，使用仓库内的 [`ai-research-workflow` Skill](skills/ai-research-workflow/SKILL.md)。它采用七阶段通用流程，并按需加载 LLM 评测、RAG、Agent/MCP 和多模态路线；首次记录可直接复用[六张轻量核心模板](skills/ai-research-workflow/assets/core-templates.md)。
 
 **最常用的入口**
 

@@ -876,3 +876,143 @@ tools:
     primary_language: [en]
     entry_requirement: 英文 Notebook 可在线阅读，运行示例需相应版本的 fastai 和数据。
     verified_on: "2026-12-10"
+
+  - id: data-science-for-beginners
+    name: Data Science for Beginners
+    name_zh: 数据科学入门
+    stage: [数据清理]
+    level: [L0, L1]
+    type: github-resource
+    url: https://github.com/microsoft/Data-Science-For-Beginners
+    summary: 第 8 课讨论如何处理缺失、错误和不完整数据。
+    recommended_output: 取十行样本，记下清洗前后行数和每条删除规则。
+    caveat: 先确认缺失原因，保留原始数据。
+    primary_language: [en]
+    entry_requirement: 英文课程可在线读，实操需数据表和相应的 Python 环境。
+    verified_on: "2026-12-10"
+
+  - id: joyful-pandas
+    name: Joyful Pandas
+    name_zh: 中文数据分组与缺失值练习
+    stage: [数据检查, 分组划分]
+    level: [L0, L1]
+    type: github-resource
+    url: https://github.com/datawhalechina/joyful-pandas
+    summary: 第四章练分组，第七章练缺失数据，第十章看时间序列。
+    recommended_output: 按用户分组，对比总行数、用户数和跨集合重复用户数。
+    caveat: 划分单位由预测对象决定。
+    primary_language: [zh]
+    entry_requirement: 中文习题，可用自己的小表在本地 Python 和 pandas 上练习。
+    verified_on: "2026-12-10"
+
+  - id: fastai-course22
+    name: fast.ai course22
+    name_zh: 从空输出重跑课程作业
+    stage: [课程练习]
+    level: [L1, L2]
+    type: github-resource
+    url: https://github.com/fastai/course22
+    summary: clean 目录提供去掉讲解与输出的课程 Notebook。
+    recommended_output: 先预测单元格结果，重启内核后从头运行，记录第一个偏差。
+    caveat: 按具体课程版本核对依赖与数据。
+    primary_language: [en]
+    entry_requirement: 英文材料，需基础 Python，Notebook 的模型训练开销因课而异。
+    verified_on: "2026-12-10"
+
+  - id: ml-zoomcamp
+    name: ML Zoomcamp
+    name_zh: 分类评测与模型选择
+    stage: [模型选择, 评测]
+    level: [L1, L2]
+    type: github-resource
+    url: https://github.com/DataTalksClub/machine-learning-zoomcamp
+    summary: 第 4 模块覆盖混淆矩阵、分类指标、类别不平衡和交叉验证。
+    recommended_output: 用同一批验证预测比较两个阈值的漏报与误报。
+    caveat: 选阈值用验证集，最终效果留给独立样本。
+    primary_language: [en]
+    entry_requirement: 英文课程，需基础编程和分类模型输出，指标练习用 CPU 即可。
+    verified_on: "2026-12-10"
+
+  - id: scikit-learn-validation
+    name: scikit-learn CV
+    name_zh: 交叉验证与划分策略
+    stage: [数据划分, 评测]
+    level: [L1, L2, L3]
+    type: web
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+    summary: 按任务对照分组与时间顺序划分。
+    recommended_output: 列出每折训练与评价对象的交集，或训练结束和预测开始时间。
+    caveat: 组隔离与未来预测可能要同时满足。
+    primary_language: [en]
+    entry_requirement: 英文文档可在线阅读，运行划分示例需 Python 和 scikit-learn。
+    verified_on: "2026-12-10"
+
+  - id: research4csbeginners
+    name: Research4CSBeginners
+    name_zh: 计算机科研入门手册
+    stage: [文献, 复现]
+    level: [L0, L1, L2]
+    type: github-resource
+    url: https://github.com/SecureNexusLab/Research4CSBeginners
+    summary: 第 3 章从论文定位代码、数据、环境和运行命令。
+    recommended_output: 给一行论文结果标出仓库版本、命令、数据和缺失项。
+    caveat: 具体参数以原论文与对应代码版本为准。
+    primary_language: [zh]
+    entry_requirement: 中文手册，预检只需浏览器，实际复跑依赖原项目的数据和算力。
+    verified_on: "2026-12-10"
+
+  - id: model-soups
+    name: Model Soups
+    name_zh: 从重绘到重评的论文实例
+    stage: [复现范围, 论文读图]
+    level: [L1, L2, L3]
+    type: github-resource
+    url: https://github.com/mlfoundations/model-soups
+    summary: Code 节拆开模型下载、独立评测、权重组合与绘图。
+    recommended_output: 追踪一张图用到的 JSONL，列出自行运行和复用的步骤。
+    caveat: 上游重跑步骤会重建相应文件，操作前使用独立副本。
+    primary_language: [en]
+    entry_requirement: 英文说明。阅读现成数据可只用浏览器，模型评测还需权重、数据与算力。
+    verified_on: "2026-12-10"
+
+  - id: rescience-reports
+    name: ReScience C
+    name_zh: 公开复现报告与评审
+    stage: [复现, 写作]
+    level: [L1, L2, L3]
+    type: web
+    url: https://rescience.github.io/read/
+    summary: 可按原题找到复现报告，部分条目同时给出代码和公开评审。
+    recommended_output: 摘出一条原主张、一处复现偏差及报告给出的解释。
+    caveat: 以对应报告实际重做的步骤为准。
+    primary_language: [en]
+    entry_requirement: 英文论文目录，阅读报告通常只需浏览器，逐项复跑成本另计。
+    verified_on: "2026-12-10"
+
+  - id: zlab-writing
+    name: ZLab Writing Guide
+    name_zh: 论文论证与结构
+    stage: [论文写作, 研究表达]
+    level: [L1, L2, L3]
+    type: github-resource
+    url: https://github.com/zlab-princeton-internal/writing-guide
+    summary: 对照文章结构与结论部分，检查如何解释发现的意义。
+    recommended_output: 将一句泛化表述改写为带数据、对照、局限的结论。
+    caveat: 排版和篇幅以目标会议当期要求为准。
+    primary_language: [en]
+    entry_requirement: 英文实验室指南，准备一段自己的摘要或结论即可练习。
+    verified_on: "2026-12-10"
+
+  - id: cmu-writing
+    name: CIRL Writing
+    name_zh: 科研图表与技术写作
+    stage: [论文写作, 图表]
+    level: [L1, L2, L3]
+    type: github-resource
+    url: https://github.com/cmu-ci-lab/writing
+    summary: Figures and tables 节讨论图注、字体、栏宽与版面。
+    recommended_output: 按最终栏宽检查一张图，补上统计单位、图例与读图结论。
+    caveat: 指南偏视觉和图形学，示例尺寸依赖模板。
+    primary_language: [en]
+    entry_requirement: 英文材料，审读可使用现有图稿，复用排版代码需准备相应 LaTeX 环境。
+    verified_on: "2026-12-10"
