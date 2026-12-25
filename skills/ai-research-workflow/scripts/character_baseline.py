@@ -46,13 +46,26 @@ def compare(words):
     }
 
 
+def controlled_case(repeats):
+    """把八个预测位置拆成独立字符对，只改变重复次数，保持目标字符各四次。"""
+    return tuple(
+        (target if i < repeats else ALPHABET[1 - i % 2]) + target
+        for i, target in enumerate(ALPHABET * 4)
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=CASES, default="repeat", help="选择评测词表")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--case", choices=CASES, default="repeat", help="选择评测词表")
+    group.add_argument("--repeats", type=int, choices=range(9), help="八个预测位置中的重复次数")
     args = parser.parse_args()
-    words = CASES[args.case]
+    if args.repeats is None:
+        words, case = CASES[args.case], args.case
+    else:
+        words, case = controlled_case(args.repeats), f"repeats-{args.repeats}"
     result = compare(words)
-    print(f"train={','.join(TRAIN)} case={args.case} eval={','.join(words)}")
+    print(f"train={','.join(TRAIN)} case={case} eval={','.join(words)}")
     print(f"positions={result['positions']} mean_nll (nats, lower is better)")
     print(f"unigram={result['unigram']:.6f} bigram={result['bigram']:.6f}")
     print(f"bigram_better={result['better']} bigram_worse={result['worse']}")

@@ -1,5 +1,7 @@
 # 贡献指南
 
+**Contributing in English** · Small fixes are welcome. For a new resource, include the primary link, prerequisites, cost, one exercise and a limitation. Update [tools.yml](tools.yml) and both the [Chinese](docs/GITHUB_RESOURCE_CATALOG.md) and [English](docs/RESOURCES.en.md) guides. Run `python scripts/validate_repository.py` and report what you verified. Discuss major changes in an issue first. Use the [private reporting instructions](SECURITY.md) for sensitive material.
+
 感谢你帮助维护这份面向零基础学习者的 AI 科研工作流工具库。
 
 本项目优先收录能解决明确科研问题、具有可核验来源、能够产生实际学习或研究产物的资源。Star 高、传播广或“功能很多”不能单独构成收录理由。
@@ -25,6 +27,8 @@
 小型文档修正可以直接提交 PR；大型路线调整先取得方向反馈。每个 PR 只处理一个可独立验收的问题，使用仓库 PR 模板，说明关联 Issue / 审计编号、经验材料、官方依据、适用边界和真实验证结果。维护者可以因范围、重复、证据不足或维护方向拒绝提案；提交不等于自动合并。
 
 ## 新增资源需要提供
+
+请同步更新 [tools.yml](tools.yml)、[中文目录](docs/GITHUB_RESOURCE_CATALOG.md)和[英文目录](docs/RESOURCES.en.md)。英文条目用一句话说明读者打开资源后可以完成的具体练习。三个位置使用相同的原始链接。
 
 1. 工具或项目名称；
 2. 原始仓库、官方文档或正式服务链接；

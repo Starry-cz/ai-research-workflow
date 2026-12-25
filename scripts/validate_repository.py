@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 import sys
 from pathlib import Path
+from runpy import run_path
 from urllib.parse import unquote
 
 if __package__:
@@ -459,13 +461,12 @@ def validate_tools_catalog() -> tuple[int, set[str]]:
         raise ValidationError(
             f"GitHub 资源目录有 {entry_cost_count} 条进入成本说明，预期 {len(CURATED_GITHUB_RESOURCE_IDS)} 条"
         )
-    missing_catalog_urls = [
-        entry["url"]
-        for entry in entries
-        if f"]({entry['url']})" not in catalog_text
-    ]
-    if missing_catalog_urls:
-        raise ValidationError(f"GitHub 资源目录缺少 tools.yml 条目：{missing_catalog_urls}")
+    english = (REPOSITORY_ROOT / "docs" / "RESOURCES.en.md").read_text(encoding="utf-8")
+    for language, content in (("中文", catalog_text), ("英文", english)):
+        urls = set(MARKDOWN_LINK.findall(content))
+        missing = [entry["url"] for entry in entries if entry["url"] not in urls]
+        if missing:
+            raise ValidationError(f"{language}资源目录缺少 tools.yml 条目：{missing}")
     return len(entries), ids
 
 
@@ -659,6 +660,37 @@ def validate_skill_package() -> None:
         raise ValidationError(f"Skill UI 元数据缺少：{missing_agent_fragments}")
 
 
+def validate_model_ranking() -> None:
+    """校对两种语言的实验入口、已保存的九行结果和图像。CI 无须安装 Jupyter。"""
+    notebook = "examples/model-ranking.ipynb"
+    picture = "examples/model-ranking.png"
+    colab = f"https://colab.research.google.com/github/Starry-cz/ai-research-workflow/blob/main/{notebook}"
+    for page in ("README.md", "README.en.md"):
+        links = MARKDOWN_LINK.findall((REPOSITORY_ROOT / page).read_text(encoding="utf-8"))
+        for target in (notebook, picture, colab):
+            if target not in links:
+                raise ValidationError(f"{page} 缺少实验入口：{target}")
+
+    # 仅读取已保存的输出，避免在文档检查中执行 Notebook 或发起网络请求。
+    book = json.loads((REPOSITORY_ROOT / notebook).read_text(encoding="utf-8"))
+    outputs = [out for cell in book["cells"] for out in cell.get("outputs", [])]
+    if any(out["output_type"] == "error" for out in outputs):
+        raise ValidationError("Notebook 中有运行错误")
+    png = base64.b64encode((REPOSITORY_ROOT / picture).read_bytes()).decode("ascii")
+    if not any("".join(out.get("data", {}).get("image/png", [])).strip() == png for out in outputs):
+        raise ValidationError("首页图与 Notebook 输出不一致，请从已运行的绘图单元导出原图")
+
+    lab = run_path(str(REPOSITORY_ROOT / "skills" / SKILL_NAME / "scripts" / "character_baseline.py"))
+    rows = "".join("".join(out.get("text", [])) for out in outputs).splitlines()
+    for count in range(9):
+        result = lab["compare"](lab["controlled_case"](count))
+        delta = result["bigram"] - result["unigram"]
+        if result["positions"] != 8 or result["better"] != count or (delta < 0) != (count >= 5):
+            raise ValidationError(f"字符预测实验的计数或排名异常：{count}/8")
+        if not any(line.split() == [f"{count}/8", f"{delta:+.6f}"] for line in rows):
+            raise ValidationError(f"Notebook 与独立 Skill 的差值不一致：{count}/8")
+
+
 def main() -> None:
     markdown_files = sorted(REPOSITORY_ROOT.rglob("*.md"))
     validate_links(markdown_files)
@@ -678,10 +710,11 @@ def main() -> None:
     tool_count, tool_ids = validate_tools_catalog()
     knowledge_count = validate_knowledge_base(tool_ids)
     validate_skill_package()
+    validate_model_ranking()
 
     print(f"PASS：已检查 {len(markdown_files)} 个 Markdown 文件。")
     print(
-        f"相对链接与锚点、代码块、README 约束、首次使用反馈、演练分层、L0 Git 边界、零基础术语、{knowledge_count} 张方法知识卡、可安装 Skill、GitHub 资源进入成本、两类索引和 {tool_count} 个工具条目均通过。"
+        f"相对链接与锚点、代码块、README 约束、首次使用反馈、演练分层、L0 Git 边界、零基础术语、{knowledge_count} 张方法知识卡、可安装 Skill、双语实验、资源进入成本、两类索引和中英文目录的 {tool_count} 个工具条目均通过。"
     )
 
 

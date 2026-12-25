@@ -1,9 +1,11 @@
 ---
 name: ai-research-workflow
-description: 面向 AI、计算机与数据科学的科研入门和项目实践。用于选择学习路径、找科研资源、读论文并核对实现、复现基线、检查数据泄漏与公平调参、分析实验和准备组会或论文证据。支持带练、项目执行和对已有材料的复核。
+description: 面向 AI、计算机与数据科学的科研入门和项目实践。用于选择学习路径、找科研资源、读论文并核对实现、复现基线、检查数据泄漏与公平调参、分析实验和准备组会或论文证据。Use for hands-on AI research tutoring, paper reproduction, baseline comparisons, evaluation audits and evidence-based research reports.
 ---
 
 # AI 科研工作流
+
+用提问者选择的语言教学和交付，保留代码、指标、文件名和原始报错。首次引入新术语时，用当前例子说明它改变了哪项判断。
 
 优先解决用户手里的问题。先找现有论文、代码、数据、日志或课程进度，结合可用时间、算力和希望交付的成果选择起点。缺少会改变路线的信息时，先做可逆的最小示范，说明假设。
 

@@ -1,13 +1,25 @@
 # AI 科研工作流工具库
 
-从第一次运行 Python 开始，选一个能验证的问题，读懂论文中的一个结果，做一次公平比较，最后写出一页研究报告。
+**简体中文** · [English](README.en.md)
 
-[第一次使用](#第一次来默认从这里开始) · [跟做一个课题](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程) · [查方法](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [找资源](docs/GITHUB_RESOURCE_CATALOG.md) · [调用 Skill](#用-codex-辅助科研)
+第一次做 AI 科研，可以先试着解释一个反常结果。这里有能直接运行的实验、从选题到汇报的操作指南，以及帮你核对证据的 Codex Skill。
+
+[新手起步](#第一次来默认从这里开始) · [跟做课题](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程) · [方法卡](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [资源库](docs/GITHUB_RESOURCE_CATALOG.md) · [使用 Skill](#用-codex-辅助科研)
+
+## 模型没变，为什么排名反了？
+
+猜下一个字母时，一个模型只知道字母出现的频率，另一个还能看上一个字母。给它们同样的训练数据，换一组测试词。**八次预测中，有几次重复，上文才有用？**
+
+**[在 Colab 改一个数试试](https://colab.research.google.com/github/Starry-cz/ai-research-workflow/blob/main/examples/model-ranking.ipynb)** · [直接看实验和结果](examples/model-ranking.ipynb) · [本地运行](skills/ai-research-workflow/references/methods-and-tools.md#字符预测练习)
+
+![横轴为八次预测中的重复次数，纵轴为平均对数损失。重复两次时只看频率更好，重复六次时看上文更好。](examples/model-ranking.png)
+
+虚线是只看频率的基线，实线是看上文的模型，越低越好。在第 3 步把 `k` 从 4 改到 5，重跑这一格。再想想，如果论文只报告右边那组结果，你会追问什么？
 
 ## 先选一个入口
 
 - **刚接触编程**　先找到解释器、配置、日志和结果。[第一次运行](#第一次来默认从这里开始)
-- **能跑代码，还没选题**　用 CPU 比较两个模型，解释为什么换一组样本后结果反转。[字符预测练习](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程)
+- **能跑代码，还没选题**　把刚才的观察写成研究问题，补齐对照、记录和一页报告。[跟做一个小课题](docs/CORE_RESEARCH_WORKFLOW.md#跟着一个小课题走完全程)
 - **已有导师任务、论文或实验**　从当前材料接着做。[30 秒选择入口](#30-秒选择入口)
 - **想查一项具体方法**　例如怎样选对照、怎样证明划分可靠、怎样汇报负结果。[方法知识库](docs/BEGINNER_METHODS_AND_TOOLS_KB.md) · [全部指南](docs/README.md)
 

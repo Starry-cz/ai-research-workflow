@@ -1,0 +1,35 @@
+name: English feedback
+description: Report a confusing step, an incorrect result or a problem with a resource.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove credentials, personal paths and unpublished work.
+        For security concerns, follow [SECURITY.md](https://github.com/Starry-cz/ai-research-workflow/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where were you working?
+      options:
+        - Getting started
+        - Notebook or Colab
+        - Running Python locally
+        - Resource guide
+        - Codex Skill
+        - Other documentation
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you try, and where did you get stuck?
+      description: A single observation is enough. You do not need to propose a fix.
+      placeholder: I changed k in step 3 and expected the plot to move.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Optional example or source
+      description: Share a public link, a short command or the first error after removing private details.

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+### 双语入门实验与英文资源库
+
+- 新增[英文首页](README.en.md)，从一次 CPU 实验走到一页研究报告。[英文资源库](docs/RESOURCES.en.md)按任务给出练习，与中文目录共用 `tools.yml` 中的原始链接。
+- [双语 Notebook](examples/model-ranking.ipynb)支持在 Colab 改动样本，独立 Skill 用 `--repeats` 复查同一实验。仓库检查会核对九组损失差值、图像和中英文入口。
+
 ### 科研入门与独立练习
 
 - Skill 支持按现有材料选择入门、带练或项目复核，内置字符预测脚本，使用 Python 标准库即可比较两组评测样本。

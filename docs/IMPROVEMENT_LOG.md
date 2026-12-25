@@ -944,6 +944,18 @@
 - **采取行动**：新增机器可读 `knowledge-base.json`、人读[零基础方法与工具知识库](BEGINNER_METHODS_AND_TOOLS_KB.md)和零依赖查询脚本，以 11 张知识卡固定问题、方法、启用时机、最小产物、验证、边界、工具 ID、仓库指南和官方来源；`tools.yml` 升级到 v8 并新增 11 个工具条目；GitHub 资源目录增加 9 个按进入成本分层的项目；Skill 增加按需方法路由；仓库检查增加知识卡、工具引用、guide 路径和人读入口一致性验证。
 - **状态**：11 张知识卡、63 个工具条目和 32 个精选 GitHub 资源已通过离线结构检查；“文献”“L0 + 立即”“专项研究”三类实际查询均返回预期路径。独立 Skill 前向测试能够在“CPU、每周 6 小时、首次 RAG 研究”的约束下主动延后向量数据库、Agent 和复杂评测框架，选择 BM25 基线、冻结测试集与单变量实验；该结果只验证路由逻辑，不替代真实新手测试。动态 URL 审计检查 69 个入口，其中 43 个直接可达，26 个因同一客户端的 TLS EOF/超时归为网络错误；新增来源另通过浏览器访问和官方页面交叉核验，未据此把网络错误判定为链接失效。真人能否更快选出方法并排除过度工具化仍需陌生读者观察。
 
+## 双语入口与第一次可检验的判断
+
+原有练习需要切到终端才能换样本。英文读者还要先读懂中文索引，才能找到脚本和配套练习。本轮把第一次判断提前到首页，保留完整的中文学习路线。
+
+| 参考项目 | 迁移到本仓库的做法 |
+| --- | --- |
+| [OSSU](https://github.com/ossu/computer-science) · [Hugging Face Course](https://github.com/huggingface/course) | 在[英文入口](../README.en.md)按阶段列出可检查的成果。读者可以从已有成果接着做，每个语言入口都能找到同一实验。 |
+| [ML for Beginners](https://github.com/microsoft/ML-For-Beginners) · [fast.ai](https://github.com/fastai/course22) | 在[实验](../examples/model-ranking.ipynb)里先预测，再改一个数，最后换一组未演示过的输入。保存原始结果，方便只读和自查。 |
+| [micrograd](https://github.com/karpathy/micrograd) · [makemore](https://github.com/karpathy/makemore) | 用八个位置展示计数、概率和损失。让读者能在纸上复算，也能用[标准库脚本](../skills/ai-research-workflow/scripts/character_baseline.py)独立核验。 |
+
+**如何判断是否有用**　请第一次接触项目的人独立找出排名反转的条件，解释为什么各赢四次仍有差异，并举出自己课题中可能影响排名的一种样本属性。自动检查能发现文件与实验结果不一致。学习效果需要用实际回答判断。
+
 ## 下一轮优先审计
 
 - 等待作者确认许可证、引用署名和首个版本号，再完成 `LICENSE`、`CITATION.cff` 与首个 GitHub Release。

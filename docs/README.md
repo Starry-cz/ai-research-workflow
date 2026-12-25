@@ -1,5 +1,7 @@
 # 指南索引
 
+[English quickstart](../README.en.md) · [Resource guide in English](RESOURCES.en.md) · [双语实验](../examples/model-ranking.ipynb)
+
 这里保存科研工作流的执行细节。不要按文件名逐篇阅读；先选择当前状态，只打开一份主指南，遇到对应事件再进入专项检查。
 
 ## 完全零基础的默认主线

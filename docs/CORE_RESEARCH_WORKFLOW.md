@@ -34,6 +34,17 @@ python skills/ai-research-workflow/scripts/character_baseline.py --case switch
 
 全局模型给两个字符各 1/2 的概率。条件模型给重复字符 2/3，切换字符 1/3。第一组的条件模型损失为 `−(6 × ln(2/3) + 2 × ln(1/3)) / 8`。交换 6 和 2 就能复核第二组。试着解释若两类各占一半，哪个模型的损失更低。
 
+### 只改一个位置，找到反转点
+
+打开[双语实验](../examples/model-ranking.ipynb)第 3 步，或在仓库根目录运行下面两条命令。这里把八个预测位置拆成独立的字母对，目标字母始终是 `abababab`。从第一行到第二行，只有第 5 对的前一个字母改变，`ba` 变成 `aa`。
+
+```text
+python skills/ai-research-workflow/scripts/character_baseline.py --repeats 4
+python skills/ai-research-workflow/scripts/character_baseline.py --repeats 5
+```
+
+各赢四个位置时，条件模型的平均损失为 0.752039，高于基线的 0.693147。把一次切换变成重复，平均损失下降 ln(2)/8，降到 0.665395。**统计赢了几个位置时，每个位置都算一次。比较平均损失时，还要看每次赢了或输了多少。**
+
 **一段可以汇报的结果**　在固定训练词和加一平滑下，利用前一字符降低了重复较多那组的损失，却增加了切换较多那组的损失。两组构造样本展示了结果对评测分布的依赖。将这一判断用于真实语言前，还要在独立语料上验证。
 
 ### 把练习扩展到真实项目

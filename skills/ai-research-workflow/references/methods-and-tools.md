@@ -24,7 +24,11 @@
 2. **核验**　运行 `python scripts/character_baseline.py --case repeat`。在 `aaa, bbb, aab, bba` 中圈出 8 个预测位置。用自然对数计算每个真实后继的 −ln(p)，取平均，越小越好。检查脚本给出的受益和受损位置数。
 3. **换例**　把评测词换为 `aba, bab, abb, baa`，训练词和算法保持相同。先判断结果方向，再运行 `python scripts/character_baseline.py --case switch`。让读者用相邻字符的重复比例解释差异。
 
-**核对依据**　全局模型始终给真实字符 1/2，条件模型对重复给 2/3，对切换给 1/3。第一组有 6 次重复、2 次切换，第二组相反。手算可用这两个频次对损失加权。每组只有四个构造词，结论限定在这两组。计数思路参考 [makemore](https://github.com/karpathy/makemore)。
+4. **找反转点**　请读者先猜“重复一半够吗”。用 `python scripts/character_baseline.py --repeats 4` 检查，再改成 `5`。这里用八个独立字符对，目标 a、b 各四次。可选 0 到 8 的整数，也可用[双语 Notebook](https://github.com/Starry-cz/ai-research-workflow/blob/main/examples/model-ranking.ipynb)画图。
+
+**核对依据**　全局模型始终给真实字符 1/2，条件模型对重复给 2/3，对切换给 1/3。前两组分别重复 6 次和 2 次。每把一次切换换成重复，条件模型的平均损失下降 ln(2)/8，重复 5 次时首次优于基线。这个界限取决于训练计数、平滑和指标。计数思路参考 [makemore](https://github.com/karpathy/makemore)。
+
+**迁移到自己的课题**　让读者指出真实任务中可能改变排名的一项样本属性，例如文本长短。先定分组规则，保留同一批样本上两个模型的逐项预测，再比较各组样本量、组内差异与整体差异。看过结果才想到的分组写成探索性分析，另找数据确认。
 
 ## 研究判断与工具
 
